@@ -846,6 +846,7 @@ static int carveout_heap_create(struct dmabuf_platform_heap *heap_data)
 						-1);
 		if (ret) {
 			gen_pool_destroy(carve_tmp_pool);
+			kfree(carveout_heap);
 			return ret;
 		}
 
@@ -876,6 +877,7 @@ static int carveout_heap_create(struct dmabuf_platform_heap *heap_data)
 						-1);
 		if (ret) {
 			gen_pool_destroy(carve_tmp_pool);
+			kfree(carveout_heap);
 			return ret;
 		}
 
