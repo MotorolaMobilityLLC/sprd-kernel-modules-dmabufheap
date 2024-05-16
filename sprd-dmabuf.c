@@ -892,6 +892,7 @@ static int carveout_heap_create(struct dmabuf_platform_heap *heap_data)
 		carveout_uncached_heap_ops.allocate = carveout_uncached_heap_allocate;
 	}
 
+	kfree(carveout_heap);
 	return 0;
 }
 
