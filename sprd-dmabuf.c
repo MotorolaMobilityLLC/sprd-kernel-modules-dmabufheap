@@ -832,9 +832,10 @@ static int carveout_heap_create(struct dmabuf_platform_heap *heap_data)
 		exp_info.priv = NULL;
 
 		carve_heap = dma_heap_add(&exp_info);
-		if (IS_ERR(carve_heap))
+		if (IS_ERR(carve_heap)) {
+			kfree(carveout_heap);
 			return PTR_ERR(carve_heap);
-
+		}
 		carve_tmp_pool = gen_pool_create(PAGE_SHIFT, -1);
 		if (!carve_tmp_pool) {
 			kfree(carveout_heap);
@@ -863,8 +864,10 @@ static int carveout_heap_create(struct dmabuf_platform_heap *heap_data)
 		exp_info.priv = NULL;
 
 		carve_uncached_heap = dma_heap_add(&exp_info);
-		if (IS_ERR(carve_uncached_heap))
+		if (IS_ERR(carve_uncached_heap)) {
+			kfree(carveout_heap);
 			return PTR_ERR(carve_uncached_heap);
+		}
 
 		carve_tmp_pool = gen_pool_create(PAGE_SHIFT, -1);
 		if (!carve_tmp_pool) {
